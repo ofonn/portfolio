@@ -7,21 +7,25 @@ import { VisionOne } from "./visions/VisionOne";
 import { VisionTwo } from "./visions/VisionTwo";
 import { VisionThree } from "./visions/VisionThree";
 import { VisionFour } from "./visions/VisionFour";
+import { VisionFive } from "./visions/VisionFive";
 
-type VisionKey = "1" | "2" | "3" | "4";
+type VisionKey = "1" | "2" | "3" | "4" | "5";
 
 const VISIONS: { key: VisionKey; label: string; name: string }[] = [
   { key: "1", label: "01", name: "Kenter" },
   { key: "2", label: "02", name: "Modexa" },
   { key: "3", label: "03", name: "Ceramic" },
   { key: "4", label: "04", name: "Facture" },
+  { key: "5", label: "05", name: "V5" },
 ];
 
 function readInitialVision(): VisionKey {
-  if (typeof window === "undefined") return "4";
+  if (typeof window === "undefined") return "5";
   const param = new URLSearchParams(window.location.search).get("v");
-  if (param === "1" || param === "2" || param === "3" || param === "4") return param;
-  return "4";
+  if (param === "1" || param === "2" || param === "3" || param === "4" || param === "5") {
+    return param;
+  }
+  return "5";
 }
 
 export default function App() {
@@ -87,8 +91,14 @@ export default function App() {
           onCopyEmail={copyEmail}
         />
       )}
+      {vision === "5" && (
+        <VisionFive
+          onOpenNavigator={() => setNavigatorOpen(true)}
+          onCopyEmail={copyEmail}
+        />
+      )}
 
-      {/* Minimal unobtrusive 4-Vision Switcher (bottom-right) */}
+      {/* Minimal unobtrusive 5-Vision Switcher (bottom-right) */}
       <nav
         aria-label="Switch portfolio vision"
         className="fixed right-4 bottom-4 z-40 flex items-center gap-1 rounded-full border border-white/15 bg-[#0b0b0e]/90 p-1 text-[12px] text-[#a1a1aa] shadow-[0_14px_40px_rgba(0,0,0,0.4)] backdrop-blur-xl"

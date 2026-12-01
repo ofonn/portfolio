@@ -6,19 +6,21 @@ import { Spotlight } from "./components/Spotlight";
 import { VisionOne } from "./visions/VisionOne";
 import { VisionTwo } from "./visions/VisionTwo";
 import { VisionThree } from "./visions/VisionThree";
+import { VisionFour } from "./visions/VisionFour";
 
-type VisionKey = "1" | "2" | "3";
+type VisionKey = "1" | "2" | "3" | "4";
 
 const VISIONS: { key: VisionKey; label: string; name: string }[] = [
   { key: "1", label: "01", name: "Kenter" },
   { key: "2", label: "02", name: "Modexa" },
   { key: "3", label: "03", name: "Ceramic" },
+  { key: "4", label: "04", name: "Facture" },
 ];
 
 function readInitialVision(): VisionKey {
   if (typeof window === "undefined") return "1";
   const param = new URLSearchParams(window.location.search).get("v");
-  if (param === "1" || param === "2" || param === "3") return param;
+  if (param === "1" || param === "2" || param === "3" || param === "4") return param;
   return "1";
 }
 
@@ -79,11 +81,17 @@ export default function App() {
           onCopyEmail={copyEmail}
         />
       )}
+      {vision === "4" && (
+        <VisionFour
+          onOpenNavigator={() => setNavigatorOpen(true)}
+          onCopyEmail={copyEmail}
+        />
+      )}
 
-      {/* Minimal unobtrusive Vision Switcher (bottom-right) */}
+      {/* Minimal unobtrusive 4-Vision Switcher (bottom-right) */}
       <nav
         aria-label="Switch portfolio vision"
-        className="fixed right-4 bottom-4 z-40 flex items-center gap-1 rounded-full border border-white/15 bg-[#0b0b0e]/88 p-1 text-[12px] text-[#a1a1aa] shadow-[0_14px_40px_rgba(0,0,0,0.4)] backdrop-blur-xl"
+        className="fixed right-4 bottom-4 z-40 flex items-center gap-1 rounded-full border border-white/15 bg-[#0b0b0e]/90 p-1 text-[12px] text-[#a1a1aa] shadow-[0_14px_40px_rgba(0,0,0,0.4)] backdrop-blur-xl"
       >
         {VISIONS.map((v) => {
           const active = vision === v.key;

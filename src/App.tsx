@@ -10,8 +10,10 @@ import { VisionFour } from "./visions/VisionFour";
 import { VisionFive } from "./visions/VisionFive";
 import { VisionSix } from "./visions/VisionSix";
 import { VisionSeven } from "./visions/VisionSeven";
+import { VisionEight } from "./visions/VisionEight";
+import { VisionNine } from "./visions/VisionNine";
 
-type VisionKey = "1" | "2" | "3" | "4" | "5" | "6" | "7";
+type VisionKey = "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9";
 
 const VISIONS: { key: VisionKey; label: string; name: string }[] = [
   { key: "1", label: "01", name: "Kenter" },
@@ -21,10 +23,12 @@ const VISIONS: { key: VisionKey; label: string; name: string }[] = [
   { key: "5", label: "05", name: "V5" },
   { key: "6", label: "06", name: "V6" },
   { key: "7", label: "07", name: "V7" },
+  { key: "8", label: "08", name: "V8" },
+  { key: "9", label: "09", name: "V9" },
 ];
 
 function readInitialVision(): VisionKey {
-  if (typeof window === "undefined") return "7";
+  if (typeof window === "undefined") return "8";
   const param = new URLSearchParams(window.location.search).get("v");
   if (
     param === "1" ||
@@ -33,11 +37,13 @@ function readInitialVision(): VisionKey {
     param === "4" ||
     param === "5" ||
     param === "6" ||
-    param === "7"
+    param === "7" ||
+    param === "8" ||
+    param === "9"
   ) {
     return param;
   }
-  return "7";
+  return "8";
 }
 
 export default function App() {
@@ -100,11 +106,17 @@ export default function App() {
       {vision === "7" && (
         <VisionSeven onOpenNavigator={() => setNavigatorOpen(true)} onCopyEmail={copyEmail} />
       )}
+      {vision === "8" && (
+        <VisionEight onOpenNavigator={() => setNavigatorOpen(true)} onCopyEmail={copyEmail} />
+      )}
+      {vision === "9" && (
+        <VisionNine onOpenNavigator={() => setNavigatorOpen(true)} onCopyEmail={copyEmail} />
+      )}
 
       {/* Minimal unobtrusive Vision Switcher (bottom-right) */}
       <nav
         aria-label="Switch portfolio vision"
-        className="fixed right-4 bottom-4 z-40 flex max-w-[calc(100vw-2rem)] items-center gap-1 overflow-x-auto rounded-full border border-white/15 bg-[#0b0b0e]/90 p-1 text-[12px] text-[#a1a1aa] shadow-[0_14px_40px_rgba(0,0,0,0.45)] backdrop-blur-xl"
+        className="fixed right-4 bottom-4 z-50 flex max-w-[calc(100vw-2rem)] items-center gap-1 overflow-x-auto rounded-full border border-white/15 bg-[#0b0b0e]/90 p-1 text-[11.5px] text-[#a1a1aa] shadow-[0_14px_40px_rgba(0,0,0,0.45)] backdrop-blur-xl"
       >
         {VISIONS.map((v) => {
           const active = vision === v.key;
@@ -117,7 +129,7 @@ export default function App() {
                 active ? "bg-white text-[#0b0b0e]" : "hover:text-white"
               }`}
             >
-              <span className="font-mono text-[10.5px] opacity-65">{v.label}</span> {v.name}
+              <span className="font-mono text-[10px] opacity-65">{v.label}</span> {v.name}
             </button>
           );
         })}

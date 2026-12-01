@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Copy, Compass, Layers, Mail, Sparkles, X } from "lucide-react";
+import { ArrowUpRight, Compass, Copy, Layers, Mail, Sparkles, X } from "lucide-react";
 import { FEATURED_WORK, OWNER } from "../data/portfolio";
 
 interface NavigatorProps {
@@ -10,10 +10,10 @@ interface NavigatorProps {
 }
 
 const SECTIONS = [
-  { label: "Featured Work", desc: "Evergreen Operations, origins, and Atmos", href: "#featured" },
-  { label: "Capabilities & Disciplines", desc: "CI/CD, DevOps, Web Scraping, Data Analysis, Hardware", href: "#capabilities" },
-  { label: "Curated Archive", desc: "45 ranked live apps, bespoke concepts, and open-source work", href: "#selected" },
-  { label: "Experience & Credentials", desc: "GDG Eket 1st place, iLINK, Manful Technologies, B.Eng", href: "#background" },
+  { label: "Featured", desc: "Evergreen, origins, and Atmos", href: "#featured" },
+  { label: "Capabilities", desc: "CI/CD, DevOps, Web Scraping, Data Analysis, Hardware", href: "#capabilities" },
+  { label: "Selected Work", desc: "Curated & ranked live platforms and bespoke concepts", href: "#selected" },
+  { label: "Background", desc: "GDG Eket 1st place, iLINK, Manful Technologies, B.Eng", href: "#background" },
 ] as const;
 
 export function Spotlight({ open, onClose, onCopyEmail }: NavigatorProps) {
@@ -36,42 +36,40 @@ export function Spotlight({ open, onClose, onCopyEmail }: NavigatorProps) {
     <AnimatePresence>
       {open && (
         <motion.div
-          className="fixed inset-0 z-50 flex items-start justify-center bg-black/75 px-4 pt-[10vh] backdrop-blur-2xl"
+          className="fixed inset-0 z-50 flex items-start justify-center bg-[#070709]/70 px-4 pt-[10vh] backdrop-blur-md"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
         >
           <motion.div
-            className="w-full max-w-[600px] overflow-hidden rounded-2xl border border-white/[0.12] bg-[#111319]/95 shadow-[0_36px_90px_rgba(0,0,0,0.85)] backdrop-blur-2xl"
-            initial={{ opacity: 0, y: -12, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -8, scale: 0.98 }}
+            className="w-full max-w-[580px] overflow-hidden bg-[#f6f4ef] text-[#111113] shadow-[0_32px_90px_rgba(0,0,0,0.45)]"
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
             transition={{ type: "spring", stiffness: 360, damping: 32 }}
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Header */}
-            <div className="flex items-center justify-between border-b border-white/[0.08] px-5 py-3.5">
-              <div className="flex items-center gap-2 text-[13px] font-medium text-[#d1d1d6]">
-                <Compass className="h-4 w-4 text-[#0a84ff]" />
+            <div className="flex items-center justify-between border-b border-[#111113]/15 px-5 py-4">
+              <div className="font-display flex items-center gap-2 text-[13px] font-bold tracking-wider uppercase">
+                <Compass className="h-4 w-4 text-[#ee4b00]" />
                 <span>Quick Jump</span>
               </div>
               <button
                 type="button"
                 onClick={onClose}
-                aria-label="Close menu"
-                className="inline-flex items-center gap-1.5 text-[12px] text-[#8e8e93] transition-colors hover:text-white"
+                aria-label="Close"
+                className="inline-flex items-center gap-1.5 text-[12px] text-[#55555d] hover:text-[#111113]"
               >
                 <span className="font-mono text-[10.5px]">ESC</span>
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <div className="divide-y divide-white/[0.07]">
-              {/* Direct opens for top featured work */}
-              <div className="p-3">
-                <p className="mb-1.5 flex items-center gap-1.5 px-2.5 text-[11px] font-medium tracking-wider text-[#6e6e73] uppercase">
-                  <Sparkles className="h-3 w-3" />
+            <div className="divide-y divide-[#111113]/10">
+              <div className="p-4">
+                <p className="mb-2 flex items-center gap-1.5 px-2 text-[11px] font-semibold tracking-widest text-[#55555d] uppercase">
+                  <Sparkles className="h-3 w-3 text-[#ee4b00]" />
                   Start here
                 </p>
                 {FEATURED_WORK.map((item) => (
@@ -81,13 +79,13 @@ export function Spotlight({ open, onClose, onCopyEmail }: NavigatorProps) {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={onClose}
-                    className="flex items-center justify-between gap-4 rounded-xl px-2.5 py-2.5 transition-colors hover:bg-white/[0.07]"
+                    className="flex items-center justify-between gap-4 px-2 py-2.5 transition-colors hover:bg-[#111113]/[0.05]"
                   >
                     <div className="min-w-0">
-                      <div className="text-[14px] font-medium text-white">{item.name}</div>
-                      <div className="truncate text-[12px] text-[#8e8e93]">{item.concept}</div>
+                      <div className="font-display text-[15px] font-semibold text-[#111113]">{item.name}</div>
+                      <div className="truncate text-[12.5px] text-[#55555d]">{item.concept}</div>
                     </div>
-                    <span className="inline-flex shrink-0 items-center gap-1 text-[12px] text-[#0a84ff]">
+                    <span className="inline-flex shrink-0 items-center gap-1 text-[12px] font-semibold text-[#ee4b00]">
                       Open
                       <ArrowUpRight className="h-3.5 w-3.5" />
                     </span>
@@ -95,9 +93,8 @@ export function Spotlight({ open, onClose, onCopyEmail }: NavigatorProps) {
                 ))}
               </div>
 
-              {/* Guided section jumps */}
-              <div className="p-3">
-                <p className="mb-1.5 flex items-center gap-1.5 px-2.5 text-[11px] font-medium tracking-wider text-[#6e6e73] uppercase">
+              <div className="p-4">
+                <p className="mb-2 flex items-center gap-1.5 px-2 text-[11px] font-semibold tracking-widest text-[#55555d] uppercase">
                   <Layers className="h-3 w-3" />
                   Jump to section
                 </p>
@@ -106,34 +103,33 @@ export function Spotlight({ open, onClose, onCopyEmail }: NavigatorProps) {
                     key={s.href}
                     type="button"
                     onClick={() => jumpTo(s.href)}
-                    className="flex w-full items-center justify-between gap-4 rounded-xl px-2.5 py-2 text-left transition-colors hover:bg-white/[0.07]"
+                    className="flex w-full items-center justify-between gap-4 px-2 py-2 text-left transition-colors hover:bg-[#111113]/[0.05]"
                   >
                     <div className="min-w-0">
-                      <div className="text-[13.5px] font-medium text-[#f5f5f7]">{s.label}</div>
-                      <div className="truncate text-[12px] text-[#8e8e93]">{s.desc}</div>
+                      <div className="text-[14px] font-semibold text-[#111113]">{s.label}</div>
+                      <div className="truncate text-[12px] text-[#55555d]">{s.desc}</div>
                     </div>
                   </button>
                 ))}
               </div>
 
-              {/* Direct contact actions */}
-              <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 text-[12.5px]">
+              <div className="flex flex-wrap items-center justify-between gap-3 bg-[#eae6dd] px-5 py-3.5 text-[12.5px]">
                 <button
                   type="button"
                   onClick={() => {
                     onClose();
                     onCopyEmail();
                   }}
-                  className="inline-flex items-center gap-1.5 font-medium text-[#d1d1d6] transition-colors hover:text-white"
+                  className="inline-flex items-center gap-1.5 font-semibold text-[#111113] hover:text-[#ee4b00]"
                 >
-                  <Copy className="h-3.5 w-3.5 text-[#0a84ff]" />
+                  <Copy className="h-3.5 w-3.5" />
                   Copy {OWNER.email}
                 </button>
-                <div className="flex items-center gap-4 text-[#a1a1a6]">
+                <div className="flex items-center gap-4 text-[#55555d]">
                   <a
                     href={`mailto:${OWNER.email}`}
                     onClick={onClose}
-                    className="inline-flex items-center gap-1 transition-colors hover:text-white"
+                    className="inline-flex items-center gap-1 hover:text-[#111113]"
                   >
                     <Mail className="h-3.5 w-3.5" />
                     Email
@@ -143,7 +139,7 @@ export function Spotlight({ open, onClose, onCopyEmail }: NavigatorProps) {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={onClose}
-                    className="inline-flex items-center gap-1 transition-colors hover:text-white"
+                    className="inline-flex items-center gap-1 hover:text-[#111113]"
                   >
                     GitHub
                     <ArrowUpRight className="h-3.5 w-3.5" />

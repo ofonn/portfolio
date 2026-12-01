@@ -29,17 +29,16 @@ export function MenuBar({ onOpenNavigator }: MenuBarProps) {
   }, []);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 h-11 border-b border-white/[0.07] bg-black/70 backdrop-blur-2xl backdrop-saturate-150">
-      <div className="mx-auto flex h-full max-w-[1180px] items-center justify-between px-6 text-[13px]">
+    <header className="fixed inset-x-0 top-0 z-50 h-14 border-b border-white/[0.08] bg-[#070709]/85 text-[#f5f5f7] backdrop-blur-xl">
+      <div className="mx-auto flex h-full max-w-[1220px] items-center justify-between px-6 text-[13px]">
         <a
           href="#top"
-          className="flex items-center gap-2.5 font-semibold tracking-[-0.015em] text-[#f5f5f7] transition-opacity hover:opacity-80"
+          className="font-display flex items-center gap-2.5 text-[15px] font-bold tracking-[-0.03em] text-white"
         >
-          <span className="h-2 w-2 rounded-full bg-[#30d158] shadow-[0_0_10px_rgba(48,209,88,0.85)]" />
-          <span>{OWNER.shortName}</span>
+          <span>{OWNER.shortName.toLowerCase()}.</span>
         </a>
 
-        <nav className="hidden items-center gap-7 text-[#a1a1a6] md:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-8 text-[#a1a1aa] md:flex" aria-label="Primary">
           <a href="#featured" className="transition-colors hover:text-white">
             Featured
           </a>
@@ -47,7 +46,7 @@ export function MenuBar({ onOpenNavigator }: MenuBarProps) {
             Capabilities
           </a>
           <a href="#selected" className="transition-colors hover:text-white">
-            Selected Work
+            Selected
           </a>
           <a href="#background" className="transition-colors hover:text-white">
             Background
@@ -57,18 +56,18 @@ export function MenuBar({ onOpenNavigator }: MenuBarProps) {
           </a>
         </nav>
 
-        <div className="flex items-center gap-4">
-          <span className="tabular hidden font-mono text-[11.5px] text-[#8e8e93] sm:inline">
+        <div className="flex items-center gap-5">
+          <span className="tabular hidden font-mono text-[11px] text-[#71717a] sm:inline">
             {clock}
           </span>
           <button
             type="button"
             onClick={onOpenNavigator}
-            className="inline-flex items-center gap-1.5 text-[#a1a1a6] transition-colors hover:text-white"
-            aria-label="Open quick jump menu"
+            className="inline-flex items-center gap-1.5 text-[#d4d4d8] transition-colors hover:text-white"
+            aria-label="Open Quick Jump"
           >
-            <Compass className="h-3.5 w-3.5" />
-            <span className="font-mono text-[11px] tracking-wide">⌘K</span>
+            <Compass className="h-3.5 w-3.5 text-[#ee4b00]" />
+            <span className="font-mono text-[11px]">⌘K</span>
           </button>
         </div>
       </div>

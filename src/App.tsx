@@ -8,8 +8,9 @@ import { VisionTwo } from "./visions/VisionTwo";
 import { VisionThree } from "./visions/VisionThree";
 import { VisionFour } from "./visions/VisionFour";
 import { VisionFive } from "./visions/VisionFive";
+import { VisionSix } from "./visions/VisionSix";
 
-type VisionKey = "1" | "2" | "3" | "4" | "5";
+type VisionKey = "1" | "2" | "3" | "4" | "5" | "6";
 
 const VISIONS: { key: VisionKey; label: string; name: string }[] = [
   { key: "1", label: "01", name: "Kenter" },
@@ -17,15 +18,23 @@ const VISIONS: { key: VisionKey; label: string; name: string }[] = [
   { key: "3", label: "03", name: "Ceramic" },
   { key: "4", label: "04", name: "Facture" },
   { key: "5", label: "05", name: "V5" },
+  { key: "6", label: "06", name: "V6" },
 ];
 
 function readInitialVision(): VisionKey {
-  if (typeof window === "undefined") return "5";
+  if (typeof window === "undefined") return "6";
   const param = new URLSearchParams(window.location.search).get("v");
-  if (param === "1" || param === "2" || param === "3" || param === "4" || param === "5") {
+  if (
+    param === "1" ||
+    param === "2" ||
+    param === "3" ||
+    param === "4" ||
+    param === "5" ||
+    param === "6"
+  ) {
     return param;
   }
-  return "5";
+  return "6";
 }
 
 export default function App() {
@@ -68,40 +77,28 @@ export default function App() {
   return (
     <>
       {vision === "1" && (
-        <VisionOne
-          onOpenNavigator={() => setNavigatorOpen(true)}
-          onCopyEmail={copyEmail}
-        />
+        <VisionOne onOpenNavigator={() => setNavigatorOpen(true)} onCopyEmail={copyEmail} />
       )}
       {vision === "2" && (
-        <VisionTwo
-          onOpenNavigator={() => setNavigatorOpen(true)}
-          onCopyEmail={copyEmail}
-        />
+        <VisionTwo onOpenNavigator={() => setNavigatorOpen(true)} onCopyEmail={copyEmail} />
       )}
       {vision === "3" && (
-        <VisionThree
-          onOpenNavigator={() => setNavigatorOpen(true)}
-          onCopyEmail={copyEmail}
-        />
+        <VisionThree onOpenNavigator={() => setNavigatorOpen(true)} onCopyEmail={copyEmail} />
       )}
       {vision === "4" && (
-        <VisionFour
-          onOpenNavigator={() => setNavigatorOpen(true)}
-          onCopyEmail={copyEmail}
-        />
+        <VisionFour onOpenNavigator={() => setNavigatorOpen(true)} onCopyEmail={copyEmail} />
       )}
       {vision === "5" && (
-        <VisionFive
-          onOpenNavigator={() => setNavigatorOpen(true)}
-          onCopyEmail={copyEmail}
-        />
+        <VisionFive onOpenNavigator={() => setNavigatorOpen(true)} onCopyEmail={copyEmail} />
+      )}
+      {vision === "6" && (
+        <VisionSix onOpenNavigator={() => setNavigatorOpen(true)} onCopyEmail={copyEmail} />
       )}
 
-      {/* Minimal unobtrusive 5-Vision Switcher (bottom-right) */}
+      {/* Minimal unobtrusive Vision Switcher (bottom-right) */}
       <nav
         aria-label="Switch portfolio vision"
-        className="fixed right-4 bottom-4 z-40 flex items-center gap-1 rounded-full border border-white/15 bg-[#0b0b0e]/90 p-1 text-[12px] text-[#a1a1aa] shadow-[0_14px_40px_rgba(0,0,0,0.4)] backdrop-blur-xl"
+        className="fixed right-4 bottom-4 z-40 flex max-w-[calc(100vw-2rem)] items-center gap-1 overflow-x-auto rounded-full border border-white/15 bg-[#0b0b0e]/90 p-1 text-[12px] text-[#a1a1aa] shadow-[0_14px_40px_rgba(0,0,0,0.45)] backdrop-blur-xl"
       >
         {VISIONS.map((v) => {
           const active = vision === v.key;
@@ -110,12 +107,11 @@ export default function App() {
               key={v.key}
               type="button"
               onClick={() => selectVision(v.key)}
-              className={`rounded-full px-3 py-1.5 font-medium transition-colors ${
+              className={`shrink-0 rounded-full px-2.5 py-1.5 font-medium transition-colors ${
                 active ? "bg-white text-[#0b0b0e]" : "hover:text-white"
               }`}
             >
-              <span className="font-mono text-[10.5px] opacity-65">{v.label}</span>{" "}
-              {v.name}
+              <span className="font-mono text-[10px] opacity-65">{v.label}</span> {v.name}
             </button>
           );
         })}

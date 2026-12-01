@@ -18,10 +18,10 @@ const VISIONS: { key: VisionKey; label: string; name: string }[] = [
 ];
 
 function readInitialVision(): VisionKey {
-  if (typeof window === "undefined") return "1";
+  if (typeof window === "undefined") return "4";
   const param = new URLSearchParams(window.location.search).get("v");
   if (param === "1" || param === "2" || param === "3" || param === "4") return param;
-  return "1";
+  return "4";
 }
 
 export default function App() {

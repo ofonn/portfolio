@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Compass, Copy } from "lucide-react";
 import {
   BACKGROUND,
@@ -83,47 +84,132 @@ export function VisionFour({ onOpenNavigator, onCopyEmail }: VisionProps) {
   const visible = expanded || sector !== "All" ? archive : archive.slice(0, 10);
 
   return (
-    <div id="top" className="min-h-screen bg-white text-[#0a0a0a]">
-      {/* FACTURE Split Top Bar: 25% Jet Black / 75% Acid Lime */}
-      <header className="sticky top-0 z-40 grid h-14 w-full grid-cols-2 border-b border-[#0a0a0a] md:grid-cols-4">
-        <a
-          href="#top"
-          className="flex items-center gap-2.5 bg-[#0a0a0a] px-6 text-[13px] font-bold tracking-[0.14em] text-white uppercase"
-        >
-          <span className="inline-block h-2.5 w-2.5 bg-[#d9f71a]" />
-          <span>OFONIME</span>
-        </a>
+    <div id="top" className="min-h-screen bg-[#f7f7f5] text-[#0e0e0e]">
+      {/* V1 NAV HEADER BAR: Kenter Obsidian Glass */}
+      <header className="font-kenter fixed inset-x-0 top-0 z-40 h-14 border-b border-white/[0.08] bg-[#06050a]/88 text-white backdrop-blur-xl">
+        <div className="mx-auto flex h-full max-w-[1220px] items-center justify-between px-6 text-[13px]">
+          <div className="hidden items-center gap-6 text-[#9e9eb0] md:flex">
+            <a href="#pillars" className="transition-colors hover:text-white">Featured</a>
+            <a href="#capabilities" className="transition-colors hover:text-white">Capabilities</a>
+            <a href="#selected" className="transition-colors hover:text-white">Selected</a>
+            <a href="#background" className="transition-colors hover:text-white">Background</a>
+          </div>
 
-        <div className="col-span-1 flex items-center justify-between bg-[#d9f71a] px-6 text-[12.5px] font-medium text-[#0a0a0a] md:col-span-3">
-          <nav className="hidden items-center gap-7 md:flex" aria-label="Primary">
-            <a href="#featured" className="hover:underline underline-offset-4">Featured</a>
-            <a href="#capabilities" className="hover:underline underline-offset-4">Capabilities</a>
-            <a href="#selected" className="hover:underline underline-offset-4">Selected</a>
-            <a href="#background" className="hover:underline underline-offset-4">Background</a>
-          </nav>
+          <a href="#top" className="text-[16px] font-extrabold tracking-[-0.03em] text-white">
+            ofonn.
+          </a>
 
-          <div className="ml-auto flex items-center gap-2.5">
+          <div className="flex items-center gap-5">
+            <a
+              href={OWNER.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden text-[#9e9eb0] transition-colors hover:text-white sm:inline"
+            >
+              GitHub
+            </a>
             <button
               type="button"
               onClick={onOpenNavigator}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#0a0a0a] px-3.5 py-1.5 text-[11.5px] font-semibold text-[#0a0a0a] transition-colors hover:bg-[#0a0a0a] hover:text-[#d9f71a]"
+              className="inline-flex items-center gap-1.5 text-[#c8b6ff] transition-colors hover:text-white"
+              aria-label="Open Quick Jump"
             >
               <Compass className="h-3.5 w-3.5" />
-              ⌘K
+              <span className="font-mono text-[11px]">⌘K</span>
             </button>
-            <a
-              href="#contact"
-              className="hidden items-center gap-1 rounded-full bg-[#0a0a0a] px-4 py-1.5 text-[11.5px] font-semibold text-[#d9f71a] transition-opacity hover:opacity-85 sm:inline-flex"
-            >
-              Contact
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </a>
           </div>
         </div>
       </header>
 
-      {/* SIGNATURE FACTURE 4-COLUMN INTERACTIVE STAGE */}
-      <section className="grid min-h-[calc(100vh-3.5rem)] grid-cols-1 border-b border-[#0a0a0a] sm:grid-cols-2 lg:grid-cols-4">
+      {/* V3 OPENING: Ceramic Architectural 65/35 Gallery Hero + Yellow Sun Disc + Black Spec Ledger */}
+      <section className="relative overflow-hidden bg-[#f7f7f5] pt-14 text-[#0e0e0e]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-0 hidden w-[35%] bg-[#e6e7e9] md:block"
+        />
+
+        <div className="relative z-10 mx-auto max-w-[1240px] px-6 md:px-10">
+          <div className="relative pt-16 pb-16 md:pt-24 md:pb-20">
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65 }}
+              className="relative flex items-center justify-center py-6 md:py-10"
+            >
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute top-1/2 left-[62%] h-44 w-44 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#f7d94c] sm:h-60 sm:w-60 md:h-72 md:w-72"
+              />
+              <h1 className="font-ceramic relative z-10 text-center text-[clamp(4.2rem,14vw,11.5rem)] leading-[0.85] font-normal tracking-[0.04em] text-[#0e0e0e] uppercase">
+                OFONIME
+              </h1>
+            </motion.div>
+
+            <div className="mt-10 grid grid-cols-1 gap-8 text-[13px] leading-[1.65] text-[#222] md:grid-cols-12">
+              <div className="md:col-span-3 md:col-start-2">
+                <p className="font-medium text-[#0e0e0e]">Practice</p>
+                <p className="mt-1 text-[#555]">Systems, products &amp; bespoke web design</p>
+              </div>
+              <div className="md:col-span-4">
+                <p>
+                  A curated body of work spanning financial reconciliation software, cultural archives, automated cloud pipelines, and original brand concepts.
+                </p>
+              </div>
+              <div className="md:col-span-3 md:col-start-10">
+                <p className="font-medium text-[#0e0e0e]">2026</p>
+                <p className="mt-1 text-[#555]">
+                  Based in Nigeria. Built for clarity, craft, and real operational use.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="h-[2px] w-full bg-[#0e0e0e]" />
+
+          <div className="grid grid-cols-1 gap-10 py-14 md:grid-cols-12 md:items-start">
+            <div className="md:col-span-5">
+              <div className="border-t border-[#0e0e0e] text-[13.5px]">
+                {CREDENTIALS.map((c) => (
+                  <div
+                    key={c.title}
+                    className="flex items-baseline justify-between gap-4 border-b border-[#0e0e0e] py-3"
+                  >
+                    <span className="font-medium text-[#0e0e0e]">{c.title}</span>
+                    <span className="text-right text-[#444]">{c.metric}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="md:col-span-4 md:col-start-9">
+              <p className="text-[13px] leading-[1.7] text-[#444]">
+                Every entry below is live and verified. Templated duplicates have been removed so each piece stands on its own idea.
+              </p>
+              <a
+                href="#pillars"
+                className="mt-5 inline-flex items-center gap-1.5 border-b border-[#0e0e0e] pb-1 text-[13px] font-medium text-[#0e0e0e] hover:opacity-60"
+              >
+                Explore the work
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* V4 MIDDLE: Acid-Lime Strip + Signature 4-Column Kinetic Interactive Stage */}
+      <div id="pillars" className="scroll-mt-14 grid h-11 w-full grid-cols-2 border-y border-[#0a0a0a] md:grid-cols-4">
+        <div className="flex items-center gap-2 bg-[#0a0a0a] px-6 text-[11px] font-bold tracking-[0.14em] text-white uppercase">
+          <span className="inline-block h-2 w-2 bg-[#d9f71a]" />
+          <span>INDEX 01 — 04</span>
+        </div>
+        <div className="col-span-1 flex items-center justify-between bg-[#d9f71a] px-6 text-[11.5px] font-semibold text-[#0a0a0a] md:col-span-3">
+          <span>HOVER OR SELECT A PILLAR TO ENTER</span>
+          <span className="hidden font-mono sm:inline">LIVE BUILDS</span>
+        </div>
+      </div>
+
+      <section className="grid min-h-[78vh] grid-cols-1 border-b border-[#0a0a0a] bg-white sm:grid-cols-2 lg:grid-cols-4">
         {PILLARS.map((col, idx) => {
           const active = hoveredCol === idx;
           return (
@@ -135,29 +221,25 @@ export function VisionFour({ onOpenNavigator, onCopyEmail }: VisionProps) {
               onMouseEnter={() => setHoveredCol(idx)}
               onFocus={() => setHoveredCol(idx)}
               style={active ? { background: col.bgStyle } : undefined}
-              className={`group relative flex min-h-[420px] flex-col justify-between border-b border-[#d4d4d4] p-7 transition-colors duration-300 sm:border-r lg:min-h-[calc(100vh-3.5rem)] lg:border-b-0 ${
+              className={`group relative flex min-h-[420px] flex-col justify-between border-b border-[#d4d4d4] p-7 transition-colors duration-300 sm:border-r lg:min-h-[78vh] lg:border-b-0 ${
                 active ? "text-white" : "bg-white text-[#0a0a0a]"
               }`}
             >
-              <div className="flex items-center justify-between text-[11px] font-mono opacity-60">
+              <div className="flex items-center justify-between font-mono text-[11px] opacity-60">
                 <span>0{col.num}</span>
                 <span>{col.external ? "LIVE" : "INDEX"}</span>
               </div>
 
-              {/* Towering Ultra-Thin Geometric Numeral (FACTURE signature) */}
               <div className="my-auto py-8 text-center">
                 <span className="font-modexa block select-none text-[clamp(9rem,17vw,17.5rem)] leading-[0.82] font-extralight tracking-[-0.04em] transition-transform duration-500 group-hover:scale-[1.04]">
                   {col.num}
                 </span>
               </div>
 
-              {/* Bottom Pill Tag + Caption + Circle Arrow */}
               <div>
                 <span
                   className={`inline-block rounded-full border px-3 py-1 text-[10.5px] font-semibold tracking-[0.1em] uppercase transition-colors ${
-                    active
-                      ? "border-white/50 text-white"
-                      : "border-[#0a0a0a]/30 text-[#0a0a0a]"
+                    active ? "border-white/50 text-white" : "border-[#0a0a0a]/30 text-[#0a0a0a]"
                   }`}
                 >
                   {col.tag}
@@ -170,9 +252,7 @@ export function VisionFour({ onOpenNavigator, onCopyEmail }: VisionProps) {
                   </div>
                   <span
                     className={`grid h-8 w-8 shrink-0 place-items-center rounded-full transition-colors ${
-                      active
-                        ? "bg-[#d9f71a] text-[#0a0a0a]"
-                        : "bg-[#0a0a0a] text-white"
+                      active ? "bg-[#d9f71a] text-[#0a0a0a]" : "bg-[#0a0a0a] text-white"
                     }`}
                   >
                     <ArrowRight className="h-3.5 w-3.5" />
@@ -184,26 +264,8 @@ export function VisionFour({ onOpenNavigator, onCopyEmail }: VisionProps) {
         })}
       </section>
 
-      {/* Architectural Credentials Strip */}
-      <section className="grid grid-cols-2 border-b border-[#0a0a0a] md:grid-cols-4">
-        {CREDENTIALS.map((c, i) => (
-          <div
-            key={c.title}
-            className={`border-b border-[#d4d4d4] p-7 md:border-b-0 ${
-              i < 3 ? "md:border-r md:border-[#d4d4d4]" : ""
-            }`}
-          >
-            <div className="font-modexa tabular text-[46px] leading-none font-light text-[#0a0a0a]">
-              {c.metric}
-            </div>
-            <div className="mt-3 text-[12px] font-bold tracking-wider uppercase">{c.title}</div>
-            <div className="mt-1 text-[12.5px] text-[#555]">{c.detail}</div>
-          </div>
-        ))}
-      </section>
-
-      {/* Featured Projects — Crisp Swiss Architectural Rows */}
-      <section id="featured" className="scroll-mt-14 border-b border-[#0a0a0a]">
+      {/* V4 Featured Architectural Rows */}
+      <section id="featured" className="scroll-mt-14 border-b border-[#0a0a0a] bg-white">
         {primary.map((work, i) => (
           <article
             key={work.id}
@@ -241,7 +303,6 @@ export function VisionFour({ onOpenNavigator, onCopyEmail }: VisionProps) {
           </article>
         ))}
 
-        {/* Lighter Atmos row */}
         {secondary.map((work) => (
           <article key={work.id} className="grid grid-cols-1 border-t border-[#d4d4d4] md:grid-cols-4">
             <div className="p-7 md:border-r md:border-[#d4d4d4]">
@@ -269,7 +330,7 @@ export function VisionFour({ onOpenNavigator, onCopyEmail }: VisionProps) {
         ))}
       </section>
 
-      {/* Capabilities — Dark Obsidian + Acid Lime Accent */}
+      {/* V4 Capabilities — Dark Obsidian + Acid Lime Accent */}
       <section id="capabilities" className="scroll-mt-14 bg-[#0a0a0a] py-24 text-white">
         <div className="mx-auto max-w-[1240px] px-7">
           <div className="mb-14 flex flex-wrap items-end justify-between gap-6">
@@ -300,7 +361,7 @@ export function VisionFour({ onOpenNavigator, onCopyEmail }: VisionProps) {
         </div>
       </section>
 
-      {/* Selected Work — Ranked */}
+      {/* V4 Ranked Selected Work */}
       <section id="selected" className="scroll-mt-14 bg-white py-24">
         <div className="mx-auto max-w-[1240px] px-7">
           <div className="mb-14 flex flex-wrap items-end justify-between gap-4">
@@ -323,7 +384,7 @@ export function VisionFour({ onOpenNavigator, onCopyEmail }: VisionProps) {
                 rel="noopener noreferrer"
                 className="group block border-t border-[#0a0a0a] pt-5"
               >
-                <div className="flex items-center justify-between text-[11px] font-mono text-[#666]">
+                <div className="flex items-center justify-between font-mono text-[11px] text-[#666]">
                   <span>0{idx + 1} · {item.sector}</span>
                   <span className="grid h-6 w-6 place-items-center rounded-full bg-[#0a0a0a] text-white transition-colors group-hover:bg-[#d9f71a] group-hover:text-[#0a0a0a]">
                     <ArrowUpRight className="h-3.5 w-3.5" />
@@ -389,7 +450,7 @@ export function VisionFour({ onOpenNavigator, onCopyEmail }: VisionProps) {
       </section>
 
       {/* Background */}
-      <section id="background" className="scroll-mt-14 border-t border-[#0a0a0a] bg-[#f7f7f7] py-20">
+      <section id="background" className="scroll-mt-14 border-t border-[#0a0a0a] bg-[#f7f7f5] py-20">
         <div className="mx-auto max-w-[1240px] px-7">
           <h2 className="mb-12 text-[28px] font-bold tracking-[-0.03em]">Background</h2>
           <div className="grid grid-cols-1 gap-x-14 gap-y-10 md:grid-cols-2">
@@ -407,30 +468,64 @@ export function VisionFour({ onOpenNavigator, onCopyEmail }: VisionProps) {
         </div>
       </section>
 
-      {/* Split Black / Acid-Lime Footer */}
-      <footer id="contact" className="scroll-mt-14 border-t border-[#0a0a0a] bg-[#0a0a0a] py-20 text-white">
-        <div className="mx-auto flex max-w-[1240px] flex-col justify-between gap-8 px-7 md:flex-row md:items-end">
-          <div>
-            <span className="inline-block rounded-full bg-[#d9f71a] px-3 py-1 text-[10.5px] font-bold tracking-wider text-[#0a0a0a] uppercase">
-              Contact
-            </span>
-            <a
-              href={`mailto:${OWNER.email}`}
-              className="mt-4 block text-[clamp(1.7rem,4.5vw,3.4rem)] leading-none font-bold tracking-[-0.035em] text-white hover:text-[#d9f71a]"
-            >
-              {OWNER.email}
-            </a>
-          </div>
+      {/* V1 ENDING BAND: Kenter Obsidian + Soft Lavender Sculptural Closing Stage */}
+      <footer
+        id="contact"
+        className="font-kenter relative scroll-mt-14 overflow-hidden bg-[#06050a] py-24 text-white md:py-28"
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-1/2 left-1/2 h-[380px] w-[580px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#8b5cf6]/16 blur-[120px]"
+        />
 
-          <div className="flex items-center gap-6 text-[13.5px] font-semibold text-[#a1a1aa]">
-            <button type="button" onClick={onCopyEmail} className="inline-flex items-center gap-1.5 hover:text-[#d9f71a]">
-              <Copy className="h-3.5 w-3.5" />
-              Copy email
-            </button>
-            <a href={OWNER.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-[#d9f71a]">
-              github.com/{OWNER.handle}
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </a>
+        <div className="relative z-10 mx-auto max-w-[1160px] px-6">
+          <div className="grid grid-cols-1 items-center gap-12 md:grid-cols-12">
+            <div className="md:col-span-8">
+              <div className="inline-flex items-center gap-2 text-[12px] font-bold tracking-[0.14em] text-[#c8b6ff] uppercase">
+                <span className="h-2 w-2 rounded-full bg-[#c8b6ff]" />
+                Let’s build
+              </div>
+              <a
+                href={`mailto:${OWNER.email}`}
+                className="mt-4 block text-[clamp(1.75rem,4.6vw,3.4rem)] leading-[1.06] font-extrabold tracking-[-0.04em] text-white transition-colors hover:text-[#c8b6ff]"
+              >
+                {OWNER.email}
+              </a>
+              <p className="mt-4 max-w-[48ch] text-[15px] leading-[1.65] text-[#a2a2b5]">
+                Open to software engineering roles, operational systems, cloud automation, and bespoke web builds.
+              </p>
+
+              <div className="mt-8 flex flex-wrap items-center gap-5">
+                <a
+                  href={`mailto:${OWNER.email}`}
+                  className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-[14px] font-bold text-[#06050a] transition-transform hover:scale-[1.02]"
+                >
+                  Let’s Contact
+                  <span className="h-2 w-2 rounded-full bg-[#8b5cf6]" />
+                </a>
+                <button
+                  type="button"
+                  onClick={onCopyEmail}
+                  className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#c8b6ff] hover:text-white"
+                >
+                  <Copy className="h-3.5 w-3.5" />
+                  Copy email
+                </button>
+                <a
+                  href={OWNER.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-[14px] font-semibold text-[#a2a2b5] hover:text-white"
+                >
+                  github.com/{OWNER.handle}
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+              </div>
+            </div>
+
+            <div className="hidden justify-end md:col-span-4 md:flex">
+              <div className="lavender-orb h-40 w-40 rounded-full opacity-90" />
+            </div>
           </div>
         </div>
       </footer>

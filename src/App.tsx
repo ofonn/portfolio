@@ -9,8 +9,9 @@ import { VisionThree } from "./visions/VisionThree";
 import { VisionFour } from "./visions/VisionFour";
 import { VisionFive } from "./visions/VisionFive";
 import { VisionSix } from "./visions/VisionSix";
+import { VisionSeven } from "./visions/VisionSeven";
 
-type VisionKey = "1" | "2" | "3" | "4" | "5" | "6";
+type VisionKey = "1" | "2" | "3" | "4" | "5" | "6" | "7";
 
 const VISIONS: { key: VisionKey; label: string; name: string }[] = [
   { key: "1", label: "01", name: "Kenter" },
@@ -19,10 +20,11 @@ const VISIONS: { key: VisionKey; label: string; name: string }[] = [
   { key: "4", label: "04", name: "Facture" },
   { key: "5", label: "05", name: "V5" },
   { key: "6", label: "06", name: "V6" },
+  { key: "7", label: "07", name: "V7" },
 ];
 
 function readInitialVision(): VisionKey {
-  if (typeof window === "undefined") return "6";
+  if (typeof window === "undefined") return "7";
   const param = new URLSearchParams(window.location.search).get("v");
   if (
     param === "1" ||
@@ -30,11 +32,12 @@ function readInitialVision(): VisionKey {
     param === "3" ||
     param === "4" ||
     param === "5" ||
-    param === "6"
+    param === "6" ||
+    param === "7"
   ) {
     return param;
   }
-  return "6";
+  return "7";
 }
 
 export default function App() {
@@ -94,6 +97,9 @@ export default function App() {
       {vision === "6" && (
         <VisionSix onOpenNavigator={() => setNavigatorOpen(true)} onCopyEmail={copyEmail} />
       )}
+      {vision === "7" && (
+        <VisionSeven onOpenNavigator={() => setNavigatorOpen(true)} onCopyEmail={copyEmail} />
+      )}
 
       {/* Minimal unobtrusive Vision Switcher (bottom-right) */}
       <nav
@@ -111,7 +117,7 @@ export default function App() {
                 active ? "bg-white text-[#0b0b0e]" : "hover:text-white"
               }`}
             >
-              <span className="font-mono text-[10px] opacity-65">{v.label}</span> {v.name}
+              <span className="font-mono text-[10.5px] opacity-65">{v.label}</span> {v.name}
             </button>
           );
         })}
